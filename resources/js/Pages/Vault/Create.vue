@@ -7,6 +7,26 @@
 
 <template>
   <Layout :layoutData="layoutData">
+    <!-- breadcrumb -->
+    <nav class="sm:border-b bg-white">
+      <div class="max-w-8xl mx-auto px-4 sm:px-6 py-2 hidden md:block">
+        <div class="flex items-baseline justify-between space-x-6">
+          <ul class="text-sm">
+            <li class="inline mr-2 text-gray-600">You are here:</li>
+            <li class="inline mr-2">
+              <Link :href="data.url.back" class="text-sky-500 hover:text-blue-900">All the vaults</Link>
+            </li>
+            <li class="inline mr-2 relative">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline relative icon-breadcrumb" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </li>
+            <li class="inline">Add a new vault</li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
     <main class="sm:mt-24 relative">
       <div class="max-w-lg mx-auto px-2 py-2 sm:py-6 sm:px-6 lg:px-8">
 
@@ -22,7 +42,7 @@
 
           <div class="p-5 flex justify-between">
             <pretty-link :href="data.url.back" :text="'Cancel'" :classes="'mr-3'" />
-            <pretty-button :href="'data.url.vault.new'" :text="'Create a vault'" :state="loadingState" :icon="'check'" :classes="'save'" />
+            <pretty-button :href="'data.url.vault.create'" :text="'Create a vault'" :state="loadingState" :icon="'check'" :classes="'save'" />
           </div>
         </form>
       </div>
@@ -36,6 +56,7 @@ import PrettyLink from '@/Shared/PrettyLink';
 import PrettyButton from '@/Shared/PrettyButton';
 import TextInput from '@/Shared/TextInput';
 import TextArea from '@/Shared/TextArea';
+import { Link } from '@inertiajs/inertia-vue3';
 
 export default {
   components: {
@@ -44,6 +65,7 @@ export default {
     PrettyButton,
     TextInput,
     TextArea,
+    Link,
   },
 
   props: {
@@ -59,7 +81,6 @@ export default {
 
   data() {
     return {
-      addMode: false,
       loadingState: '',
       form: {
         name: '',
@@ -69,12 +90,6 @@ export default {
   },
 
   methods: {
-    showAddModal(type) {
-      if (type == 'lifeEvent') {
-        this.addMode = true;
-      }
-    },
-
     submit() {
       this.loadingState = 'loading';
 
@@ -85,7 +100,6 @@ export default {
         })
         .catch(error => {
           this.loadingState = null;
-          //this.form.errors = error.response.data;
         });
     },
   },
