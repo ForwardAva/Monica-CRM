@@ -17,7 +17,7 @@
 </style>
 
 <template>
-  <Layout :layoutData="layoutData">
+  <layout :layout-data="layoutData">
     <!-- breadcrumb -->
     <nav class="sm:border-b bg-white">
       <div class="max-w-8xl mx-auto px-4 sm:px-6 py-2 hidden md:block">
@@ -25,14 +25,14 @@
           <ul class="text-sm">
             <li class="inline mr-2 text-gray-600">You are here:</li>
             <li class="inline mr-2">
-              <Link :href="data.url.settings" class="text-sky-500 hover:text-blue-900">Settings</Link>
+              <inertia-link :href="data.url.settings" class="text-sky-500 hover:text-blue-900">Settings</inertia-link>
             </li>
             <li class="inline mr-2 relative">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline relative icon-breadcrumb" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
             </li>
-            <li class="inline mr-2"><Link :href="data.url.personalize" class="text-sky-500 hover:text-blue-900">Personalize your account</Link></li>
+            <li class="inline mr-2"><inertia-link :href="data.url.personalize" class="text-sky-500 hover:text-blue-900">Personalize your account</inertia-link></li>
             <li class="inline mr-2 relative">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline relative icon-breadcrumb" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -48,28 +48,33 @@
       <div class="max-w-3xl mx-auto px-2 py-2 sm:py-6 sm:px-6 lg:px-8">
         <!-- title + cta -->
         <div class="sm:flex items-center justify-between mb-6 sm:mt-0 mt-8">
-          <h3 class="mb-4 sm:mb-0"><span class="mr-1">🏷</span> All the labels used in the account</h3>
-          <pretty-button @click="showLabelModal" v-if="!createlabelModalShown" :text="'Add a label'" :icon="'plus'" />
+          <h3 class="mb-4 sm:mb-0">
+            <span class="mr-1">
+              🏷
+            </span> All the labels used in the account
+          </h3>
+          <pretty-button v-if="!createlabelModalShown" :text="'Add a label'" :icon="'plus'" @click="showLabelModal" />
         </div>
 
         <!-- modal to create a new group type -->
-        <form v-if="createlabelModalShown" @submit.prevent="submit()" class="bg-white border border-gray-200 rounded-lg mb-6">
+        <form v-if="createlabelModalShown" class="bg-white border border-gray-200 rounded-lg mb-6" @submit.prevent="submit()">
           <div class="p-5 border-b border-gray-200">
             <errors :errors="form.errors" />
 
-            <text-input v-model="form.name"
-              :label="'Name'"
-              :type="'text'" :autofocus="true"
-              :input-class="'block w-full'"
-              :required="true"
-              :ref="'newLabel'"
-              :autocomplete="false"
-              :maxlength="255"
-              @esc-key-pressed="createlabelModalShown = false" />
+            <text-input :ref="'newLabel'"
+                        v-model="form.name"
+                        :label="'Name'" :type="'text'"
+                        :autofocus="true"
+                        :input-class="'block w-full'"
+                        :required="true"
+                        :autocomplete="false"
+                        :maxlength="255"
+                        @esc-key-pressed="createlabelModalShown = false"
+            />
           </div>
 
           <div class="p-5 flex justify-between">
-            <pretty-span @click="createlabelModalShown = false" :text="'Cancel'" :classes="'mr-3'" />
+            <pretty-span :text="'Cancel'" :classes="'mr-3'" @click="createlabelModalShown = false" />
             <pretty-button :text="'Create label'" :state="loadingState" :icon="'plus'" :classes="'save'" />
           </div>
         </form>
@@ -83,29 +88,30 @@
 
               <!-- actions -->
               <ul class="text-sm">
-                <li @click="updateLabelModal(label)" class="cursor-pointer inline mr-4 text-sky-500 hover:text-blue-900">Rename</li>
-                <li @click="destroy(label)" class="cursor-pointer inline text-red-500 hover:text-red-900">Delete</li>
+                <li class="cursor-pointer inline mr-4 text-sky-500 hover:text-blue-900" @click="updateLabelModal(label)">Rename</li>
+                <li class="cursor-pointer inline text-red-500 hover:text-red-900" @click="destroy(label)">Delete</li>
               </ul>
             </div>
 
             <!-- rename a label modal -->
-            <form v-if="renamelabelModalShownId == label.id" @submit.prevent="update(label)" class="border-b border-gray-200 hover:bg-slate-50 item-list">
+            <form v-if="renamelabelModalShownId == label.id" class="border-b border-gray-200 hover:bg-slate-50 item-list" @submit.prevent="update(label)">
               <div class="p-5 border-b border-gray-200">
                 <errors :errors="form.errors" />
 
-                <text-input v-model="form.name"
-                  :label="'Name'"
-                  :type="'text'" :autofocus="true"
-                  :input-class="'block w-full'"
-                  :required="true"
-                  :ref="'rename' + label.id"
-                  :autocomplete="false"
-                  :maxlength="255"
-                  @esc-key-pressed="renamelabelModalShownId = 0" />
+                <text-input :ref="'rename' + label.id"
+                            v-model="form.name"
+                            :label="'Name'" :type="'text'"
+                            :autofocus="true"
+                            :input-class="'block w-full'"
+                            :required="true"
+                            :autocomplete="false"
+                            :maxlength="255"
+                            @esc-key-pressed="renamelabelModalShownId = 0"
+                />
               </div>
 
               <div class="p-5 flex justify-between">
-                <pretty-span @click.prevent="renamelabelModalShownId = 0" :text="'Cancel'" :classes="'mr-3'" />
+                <pretty-span :text="'Cancel'" :classes="'mr-3'" @click.prevent="renamelabelModalShownId = 0" />
                 <pretty-button :text="'Rename'" :state="loadingState" :icon="'check'" :classes="'save'" />
               </div>
             </form>
@@ -118,14 +124,12 @@
         </div>
       </div>
     </main>
-  </Layout>
+  </layout>
 </template>
 
 <script>
 import Layout from '@/Shared/Layout';
-import { Link } from '@inertiajs/inertia-vue3';
 import PrettyButton from '@/Shared/PrettyButton';
-import PrettyLink from '@/Shared/PrettyLink';
 import PrettySpan from '@/Shared/PrettySpan';
 import TextInput from '@/Shared/TextInput';
 import Errors from '@/Shared/Errors';
@@ -133,9 +137,7 @@ import Errors from '@/Shared/Errors';
 export default {
   components: {
     Layout,
-    Link,
     PrettyButton,
-    PrettyLink,
     PrettySpan,
     TextInput,
     Errors,
@@ -222,7 +224,7 @@ export default {
     },
 
     destroy(label) {
-      if(confirm("Are you sure? This will remove the labels from all contacts, but won't delete the contacts themselves.")) {
+      if(confirm('Are you sure? This will remove the labels from all contacts, but won\'t delete the contacts themselves.')) {
 
         axios.delete(label.url.destroy)
           .then(response => {
@@ -234,7 +236,7 @@ export default {
             this.loadingState = null;
             this.form.errors = error.response.data;
           });
-        }
+      }
     },
   },
 };
