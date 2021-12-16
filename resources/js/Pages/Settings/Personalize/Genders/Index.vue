@@ -50,7 +50,7 @@
         <div class="sm:flex items-center justify-between mb-6 sm:mt-0 mt-8">
           <h3 class="mb-4 sm:mb-0">
             <span class="mr-1">
-              🏷
+              🚻
             </span> All the genders
           </h3>
           <pretty-button v-if="!createGenderModalShown" :text="'Add a label'" :icon="'plus'" @click="showGenderModal" />
@@ -181,12 +181,12 @@ export default {
       });
     },
 
-    updateGenderModal(label) {
-      this.form.name = label.name;
-      this.renameGenderModalShownId = label.id;
+    updateGenderModal(gender) {
+      this.form.name = gender.name;
+      this.renameGenderModalShownId = gender.id;
 
       this.$nextTick(() => {
-        this.$refs[`rename${label.id}`].focus();
+        this.$refs[`rename${gender.id}`].focus();
       });
     },
 
