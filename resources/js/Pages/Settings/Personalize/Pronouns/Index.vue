@@ -79,7 +79,7 @@
           </div>
         </form>
 
-        <!-- list of groups types -->
+        <!-- list of pronouns -->
         <ul v-if="localPronouns.length > 0" class="bg-white border border-gray-200 rounded-lg mb-6">
           <li v-for="pronoun in localPronouns" :key="pronoun.id" class="border-b border-gray-200 hover:bg-slate-50 item-list">
             <!-- detail of the group type -->
