@@ -11,7 +11,6 @@ use App\Interfaces\ServiceInterface;
 class AssociateModuleToTemplatePage extends BaseService implements ServiceInterface
 {
     private array $data;
-    private Template $template;
     private TemplatePage $templatePage;
     private Module $module;
 
@@ -28,7 +27,6 @@ class AssociateModuleToTemplatePage extends BaseService implements ServiceInterf
             'template_id' => 'required|integer|exists:templates,id',
             'template_page_id' => 'required|integer|exists:template_pages,id',
             'module_id' => 'required|integer|exists:modules,id',
-            'position' => 'required|integer',
         ];
     }
 
@@ -49,18 +47,20 @@ class AssociateModuleToTemplatePage extends BaseService implements ServiceInterf
      * Associate a module with a template page.
      *
      * @param  array  $data
-     * @return TemplatePage
+     * @return Module
      */
-    public function execute(array $data): TemplatePage
+    public function execute(array $data): Module
     {
         $this->data = $data;
         $this->validate();
 
+        $newPosition = $this->templatePage->modules()->max('position') + 1;
+
         $this->templatePage->modules()->syncWithoutDetaching([
-            $this->module->id => ['position' => $data['position']],
+            $this->module->id => ['position' => $newPosition],
         ]);
 
-        return $this->templatePage;
+        return $this->module;
     }
 
     private function validate(): void
