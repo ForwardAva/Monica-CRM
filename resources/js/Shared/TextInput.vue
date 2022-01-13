@@ -34,6 +34,7 @@
         :class="localInputClasses"
         :value="modelValue"
         :type="type"
+        :name="name"
         :maxlength="maxlength"
         :required="required"
         :autofocus="autofocus"
