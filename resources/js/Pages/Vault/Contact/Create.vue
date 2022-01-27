@@ -161,7 +161,6 @@ export default {
         gender_id: '',
         pronoun_id: '',
         template_id: '',
-        description: '',
         errors: [],
       },
     };
