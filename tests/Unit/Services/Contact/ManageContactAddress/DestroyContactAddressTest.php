@@ -22,7 +22,7 @@ class DestroyContactAddressTest extends TestCase
     use DatabaseTransactions;
 
     /** @test */
-    public function it_destroys_a_contact_information(): void
+    public function it_destroys_a_contact_address(): void
     {
         $regis = $this->createUser();
         $vault = $this->createVault($regis->account);
