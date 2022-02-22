@@ -70,7 +70,7 @@ class CreateNoteTest extends TestCase
     }
 
     /** @test */
-    public function it_fails_if_user_doesnt_have_right_permission_in_initial_vault(): void
+    public function it_fails_if_user_doesnt_have_right_permission_in_vault(): void
     {
         $this->expectException(NotEnoughPermissionException::class);
 
