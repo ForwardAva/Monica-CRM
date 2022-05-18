@@ -22,7 +22,7 @@ class CreateCallReasonTest extends TestCase
     {
         $ross = $this->createAdministrator();
         $type = CallReasonType::factory()->create([
-            'account_id' => $ross->account->id,
+            'account_id' => $ross->account_id,
         ]);
         $this->executeService($ross, $ross->account, $type);
     }
@@ -46,7 +46,7 @@ class CreateCallReasonTest extends TestCase
         $ross = $this->createAdministrator();
         $account = $this->createAccount();
         $type = CallReasonType::factory()->create([
-            'account_id' => $ross->account->id,
+            'account_id' => $ross->account_id,
         ]);
         $this->executeService($ross, $account, $type);
     }
@@ -58,7 +58,7 @@ class CreateCallReasonTest extends TestCase
 
         $ross = $this->createUser();
         $type = CallReasonType::factory()->create([
-            'account_id' => $ross->account->id,
+            'account_id' => $ross->account_id,
         ]);
         $this->executeService($ross, $ross->account, $type);
     }

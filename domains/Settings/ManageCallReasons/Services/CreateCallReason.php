@@ -39,7 +39,7 @@ class CreateCallReason extends BaseService implements ServiceInterface
     }
 
     /**
-     * Create a relationship type.
+     * Create a call reason.
      *
      * @param  array  $data
      * @return CallReason
