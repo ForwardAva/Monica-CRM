@@ -1,6 +1,25 @@
 <?php
 
 return [
+    'layout_menu_search' => 'Search something',
+    'layout_menu_settings' => 'Settings',
+    'layout_menu_logout' => 'Logout',
+    'layout_menu_dashboard' => 'Dashboard',
+    'layout_menu_reports' => 'Reports',
+    'layout_menu_contacts' => 'Contacts',
+    'layout_menu_gift_center' => 'Gift center',
+    'layout_menu_loans' => 'Loans & debts center',
+    'layout_menu_vault_settings' => 'Vault settings',
+    'layout_footer_monica' => 'Monica, since 2017.',
+    'layout_footer_version' => 'Current version: :version',
+    'layout_footer_click_to_see_code' => 'Current version: :version',
+
+    'breadcrumb_location' => 'You are here:',
+    'breadcrumb_settings' => 'Settings',
+    'breadcrumb_settings_preferences' => 'User preferences',
+
+    'notification_flash_changes_saved' => 'Changes saved',
+
     'update' => 'Update',
     'save' => 'Save',
     'add' => 'Add',
