@@ -116,7 +116,18 @@ class VaultShowViewHelperTest extends TestCase
             'triggered_at' => null,
         ]);
 
-        $collection = VaultShowViewHelper::upcomingReminders($vault, $user);
+        $array = VaultShowViewHelper::upcomingReminders($vault, $user);
+
+        $this->assertCount(2, $array);
+        $this->assertArrayHasKey('reminders', $array);
+        $this->assertArrayHasKey('url', $array);
+
+        $this->assertEquals(
+            [
+                'index' => env('APP_URL') . '/vaults/' . $vault->id . '/reminders',
+            ],
+            $array['url']
+        );
         $this->assertEquals(
             [
                 0 => [
@@ -133,7 +144,7 @@ class VaultShowViewHelperTest extends TestCase
                     ],
                 ],
             ],
-            $collection->toArray()
+            $array['reminders']->toArray()
         );
     }
 }
