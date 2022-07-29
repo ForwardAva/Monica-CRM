@@ -13,6 +13,7 @@ class ModuleDocumentsViewHelper
     {
         $documentsCollection = $contact->files()
             ->where('type', File::TYPE_DOCUMENT)
+            ->orderBy('created_at', 'desc')
             ->get()
             ->map(function (File $file) use ($contact) {
                 return self::dto($file, $contact);
@@ -35,11 +36,11 @@ class ModuleDocumentsViewHelper
     {
         return [
             'id' => $file->id,
-            'download_url' => $file->cdn_url,
             'name' => $file->name,
             'mime_type' => $file->mime_type,
             'size' => FileHelper::formatFileSize($file->size),
             'url' => [
+                'download' => $file->cdn_url,
                 'destroy' => route('contact.document.destroy', [
                     'vault' => $contact->vault_id,
                     'contact' => $contact->id,
