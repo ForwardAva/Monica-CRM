@@ -39,7 +39,7 @@ class CreateGroup extends BaseService implements ServiceInterface
     }
 
     /**
-     * Create a family.
+     * Create a group.
      */
     public function execute(array $data): Group
     {

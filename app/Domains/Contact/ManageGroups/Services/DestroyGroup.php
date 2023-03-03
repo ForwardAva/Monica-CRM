@@ -33,7 +33,7 @@ class DestroyGroup extends BaseService implements ServiceInterface
     }
 
     /**
-     * Destroy a family.
+     * Destroy a group.
      */
     public function execute(array $data): void
     {
