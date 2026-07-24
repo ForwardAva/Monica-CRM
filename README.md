@@ -8,16 +8,16 @@
 <div align="center">
 
 [![Docker pulls](https://img.shields.io/docker/pulls/library/monica)](https://hub.docker.com/_/monica/)
-![Lines of code](https://sloc.xyz/github/monicahq/monica/)
+![Lines of code](https://sloc.xyz/github/ForwardAva/monica/)
 [![Code coverage](https://img.shields.io/sonar/coverage/monica?server=https%3A%2F%2Fsonarcloud.io&style=flat-square&label=Coverage%20Status)](https://sonarcloud.io/project/activity?custom_metrics=coverage&graph=custom&id=monica)
-[![License](https://img.shields.io/github/license/monicahq/monica)](https://github.com/monicahq/monica/blob/main/LICENSE.md)
+[![License](https://img.shields.io/github/license/ForwardAva/monica)](https://github.com/ForwardAva/monica/blob/main/LICENSE.md)
 
 </div>
 
 <p align="center">
-  <a href="https://docs.monicahq.com">Docs</a>
+  <a href="https://docs.ForwardAva.com">Docs</a>
   -
-  <a href="https://github.com/monicahq/monica/issues/new?assignees=&amp;labels=bug&amp;template=bug_report.md">Bug report</a>
+  <a href="https://github.com/ForwardAva/monica/issues/new?assignees=&amp;labels=bug&amp;template=bug_report.md">Bug report</a>
 </p>
 
 ## Monica is an open source personal relationship management system, that lets you document your life.
@@ -25,10 +25,13 @@
 > [!WARNING]
 > This branch is in development. It’s our beta version.
 >
-> If you want to browse the stable and current version, see the [4.x branch](https://github.com/monicahq/monica/tree/4.x).
+> If you want to browse the stable and current version, see the [4.x branch](https://github.com/ForwardAva/monica/tree/4.x).
 
 ## Table of contents
 
+- [Docs](#docs)
+- [Monica is an open source personal relationship management system, that lets you document your life.](#monica-is-an-open-source-personal-relationship-management-system-that-lets-you-document-your-life)
+- [Table of contents](#table-of-contents)
 - [Introduction](#introduction)
   - [Features](#features)
   - [Who is it for?](#who-is-it-for)
@@ -43,8 +46,6 @@
   - [Why Open Source?](#why-open-source)
   - [Patreon](#patreon)
 - [Contact](#contact)
-- [Team](#team)
-- [Thank you, open source](#thank-you-open-source)
 - [License](#license)
 
 ## Introduction
@@ -98,17 +99,17 @@ Here are some of the things you can do to help.
 ### Contribute as a community
 
 - Unlike Fight Club, the best way to help is **to actually talk about Monica** as much as you can in blog posts and articles, or on social media.
-- You can answer questions in [the issue tracker](https://github.com/monicahq/monica/issues) to help other community members.
-- You can financially support Monica’s development [on Patreon](https://www.patreon.com/monicahq) or by subscribing to [a paid account](https://monicahq.com/pricing).
+- You can answer questions in [the issue tracker](https://github.com/ForwardAva/monica/issues) to help other community members.
+- You can financially support Monica’s development [on Patreon](https://www.patreon.com/ForwardAva) or by subscribing to [a paid account](https://ForwardAva.com/pricing).
 
 ### Contribute as a developer
 
-- Read our [Contribution Guide](https://docs.monicahq.com/developers/contribution-guide).
-- Install [the developer version locally](https://docs.monicahq.com/developers/setup-local-development) so you can start contributing.
-- Look for [issues labelled ‘Bugs’](https://github.com/monicahq/monica/issues?q=is%3Aopen+is%3Aissue+label%3Abug) if you are looking to have an immediate impact on Monica.
-- Look for [issues labelled ‘Help Wanted’](https://github.com/monicahq/monica/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). These are issues that you can solve relatively easily.
-- Look for [issues labelled ’Good First Issue’](https://github.com/monicahq/monica/labels/good%20first%20issue). These issues are for people who want to contribute, but try to work on a small feature first.
-- If you are an advanced developer, you can try to tackle [issues labelled ‘Feature Requests’](https://github.com/monicahq/monica/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature+request%22). These are harder to do and will require a lot of back-and-forth with the repository administrator to make sure we are going to the right direction with the product.
+- Read our [Contribution Guide](https://docs.ForwardAva.com/developers/contribution-guide).
+- Install [the developer version locally](https://docs.ForwardAva.com/developers/setup-local-development) so you can start contributing.
+- Look for [issues labelled ‘Bugs’](https://github.com/ForwardAva/monica/issues?q=is%3Aopen+is%3Aissue+label%3Abug) if you are looking to have an immediate impact on Monica.
+- Look for [issues labelled ‘Help Wanted’](https://github.com/ForwardAva/monica/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). These are issues that you can solve relatively easily.
+- Look for [issues labelled ’Good First Issue’](https://github.com/ForwardAva/monica/labels/good%20first%20issue). These issues are for people who want to contribute, but try to work on a small feature first.
+- If you are an advanced developer, you can try to tackle [issues labelled ‘Feature Requests’](https://github.com/ForwardAva/monica/issues?q=is%3Aopen+is%3Aissue+label%3A%22feature+request%22). These are harder to do and will require a lot of back-and-forth with the repository administrator to make sure we are going to the right direction with the product.
 
 ## Principles, vision, goals and strategy
 
@@ -160,22 +161,11 @@ We wanted to open source Monica for several reasons:
 
 ### Patreon
 
-You can support the development of Monica [on Patreon](https://www.patreon.com/monicahq). Thanks for your help.
+You can support the development of Monica [on Patreon](https://www.patreon.com/ForwardAva). Thanks for your help.
 
 ## Contact
 
-## Team
-
-Our team is made of two core members:
-
-- [Regis (djaiss)](https://github.com/djaiss)
-- [Alexis Saettler (asbiin)](https://github.com/asbiin)
-
-We are also fortunate to have an amazing [community of developers](https://github.com/monicahq/monica/graphs/contributors) who help us greatly.
-
-## Thank you, open source
-
-Monica makes use of numerous open-source projects and we are deeply grateful. We hope that by offering Monica as a free, open-source project, we can help others in the same way these programs have helped us.
+  [Oscar Santos Garcia](https://github.com/ForwardAva)
 
 ## License
 
